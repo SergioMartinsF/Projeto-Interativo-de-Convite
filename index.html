@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite Especial ✨</title>
+  
+  <!-- Estilos e Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Elemento semântico principal da página -->
+  <main class="card-container">
+    
+    <!-- Cabeçalho do Card -->
+    <header class="card-header">
+      <span class="badge">Uma pergunta especial</span>
+      <h1 class="card-title">Aceita jantar comigo? ❤️</h1>
+      <p class="card-subtitle">Prometo boa companhia, ótimas conversas e comida maravilhosa!</p>
+    </header>
+
+    <!-- Área de Interação (Botões) -->
+    <section class="card-actions" id="area-botoes" aria-label="Opções de resposta">
+      <button type="button" id="btn-sim" class="btn btn-primary">
+        Sim! 😍
+      </button>
+      <button type="button" id="btn-nao" class="btn btn-secondary">
+        Não 😢
+      </button>
+    </section>
+
+    <!-- Mensagem de Resposta (Inicia oculta) -->
+    <section id="mensagem-sucesso" class="resposta-container hidden" aria-live="polite">
+      <div class="icone-celebracao">🍝🍷</div>
+      <h2>Excelente escolha! 🎉</h2>
+      <p>Já pode ir pensando na roupa. Vamos no Mamma Jamma!</p>
+    </section>
+
+  </main>
+
+  <!-- Script executado após a montagem do DOM -->
+  <script src="index.js"></script>
+</body>
+</html>
