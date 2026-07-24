@@ -1,163 +1,197 @@
+/* O seletor * seleciona TODOS os elementos da página HTML */
+* {
+  margin: 0;       /* Remove todas as margens externas padrão */
+  padding: 0;      /* Remove todos os espaçamentos internos padrão */
+  box-sizing: border-box; /* Garante que padding e border não aumentem a largura total do elemento */
+}
+
 /* ==========================================================================
-   1. VARIÁVEIS CSS E RESET
+   2. CORPO DA PÁGINA (body - a tela inteira do navegador)
    ========================================================================== */
-:root {
-  /* Paleta de Cores */
-  --bg-primary: #fff0f3;
-  --card-bg: #ffffff;
-  --text-primary: #2b2d42;
-  --text-secondary: #6c757d;
-  
-  --color-brand: #ff4d6d;
-  --color-success: #2ec4b6;
-  --color-danger: #e63946;
-
-  /* Tipografia & Bordas */
-  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius-lg: 24px;
-  --radius-btn: 12px;
-  --shadow-card: 0 20px 40px rgba(255, 77, 109, 0.12);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
 
 body {
-  font-family: var(--font-main);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  /* Define a família de fontes padrão que será usada em todo o site */
+  font-family: Arial, Helvetica, sans-serif;
+  
+  /* Cor de fundo da página (Rosa bem claro) */
+  background-color: #fff0f3;
+  
+  /* Cor padrão do texto (Um grafite escuro, melhor para leitura do que preto puro) */
+  color: #2b2d42;
+  
+  /* Garante que o fundo ocupe no mínimo 100% da altura da tela visível (Viewport Height) */
   min-height: 100vh;
+  
+  /* Flexbox: Usado aqui para centralizar o cartão perfeitamente na tela */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: center;     /* Centraliza o conteúdo na VERTICAL */
+  justify-content: center; /* Centraliza o conteúdo na HORIZONTAL */
+  
+  /* Espaçamento de segurança nas bordas para o cartão não colar na tela do celular */
   padding: 20px;
+  
+  /* Esconde qualquer barra de rolagem horizontal se o botão "Não" fugir muito para os lados */
   overflow-x: hidden;
 }
 
 /* ==========================================================================
-   2. ESTRUTURA DO CARD (CONTAINER)
+   3. CONTAINER PRINCIPAL (O cartão branco no centro)
    ========================================================================== */
+
 .card-container {
-  background: var(--card-bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  /* Cor de fundo da caixa do convite */
+  background-color: #ffffff;
+  
+  /* Curvatura/Arredondamento das 4 pontas da caixa */
+  border-radius: 24px;
+  
+  /* Sombra da caixa: x=0px, y=20px, desfoque=40px, cor=rosa com transparência */
+  box-shadow: 0px 20px 40px rgba(255, 77, 109, 0.12);
+  
+  /* Responsividade: Ocupa até 100% no celular, mas no PC trava em 440px no máximo */
   width: 100%;
   max-width: 440px;
-  padding: 2.5rem 2rem;
+  
+  /* Espaçamento interno: 40px em cima/baixo e 30px nas laterais */
+  padding: 40px 30px;
+  
+  /* Alinha todos os textos e botões dentro do cartão ao centro */
   text-align: center;
+  
+  /* Define este cartão como referência de posição para elementos filhos que usarem position absolute/fixed */
   position: relative;
-}
-
-.card-header {
-  margin-bottom: 2rem;
-}
-
-.badge {
-  display: inline-block;
-  background-color: #ffe5ec;
-  color: var(--color-brand);
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 50px;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.card-title {
-  font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
-.card-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
 }
 
 /* ==========================================================================
-   3. AÇÕES (BOTÕES)
+   4. CABEÇALHO DO CARTÃO (Textos e Título)
    ========================================================================== */
+
+/* Espaço entre o cabeçalho de texto e a área de botões abaixo */
+.card-header {
+  margin-bottom: 30px;
+}
+
+/* A "etiqueta" ou selo pequeno que fica acima do título principal */
+.badge {
+  display: inline-block;      /* Permite aplicar padding e altura corretamente na tag span */
+  background-color: #ffe5ec;  /* Fundo rosa claro da etiqueta */
+  color: #ff4d6d;             /* Cor do texto da etiqueta (Rosa forte) */
+  font-size: 13px;            /* Tamanho do texto */
+  font-weight: bold;          /* Deixa o texto em negrito */
+  padding: 6px 14px;          /* Espaçamento interno (cima/baixo 6px, lados 14px) */
+  border-radius: 50px;        /* Bordas bem arredondadas (formato de pílula) */
+  margin-bottom: 15px;        /* Distância para o título abaixo */
+  text-transform: uppercase;  /* Transforma todo o texto em LETRAS MAIÚSCULAS */
+}
+
+/* Título Principal (h1) */
+.card-title {
+  font-size: 26px;            /* Tamanho grande para dar destaque ao convite */
+  font-weight: bold;          /* Deixa em negrito */
+  margin-bottom: 10px;        /* Distância para o subtítulo */
+  color: #2b2d42;             /* Cor principal do texto */
+}
+
+/* Subtítulo informativo */
+.card-subtitle {
+  font-size: 15px;            /* Tamanho médio de leitura */
+  color: #6c757d;             /* Tom cinza para dar menos contraste que o título */
+  line-height: 1.5;           /* Espaçamento entre as linhas do texto (melhora a leitura) */
+}
+
+/* ==========================================================================
+   5. ÁREA DOS BOTÕES (Seção Interativa)
+   ========================================================================== */
+
 .card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 56px;
-  position: relative;
+  display: flex;              /* Organiza os botões lado a lado */
+  align-items: center;        /* Alinha os botões na altura do centro */
+  justify-content: center;    /* Centraliza a dupla de botões na caixa */
+  gap: 16px;                  /* Espaço exato de 16px entre o botão SIM e o botão NÃO */
+  min-height: 56px;           /* Altura mínima reservada para a área dos botões */
+  position: relative;         /* Ponto de referência para a movimentação do botão */
 }
 
+/* Estilos de BASE comuns para os dois botões */
 .btn {
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 14px 28px;
-  border: none;
-  border-radius: var(--radius-btn);
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  font-family: Arial, Helvetica, sans-serif; /* Garante que a fonte do botão seja a mesma do site */
+  font-size: 16px;            /* Tamanho do texto dentro do botão */
+  font-weight: bold;          /* Texto em negrito */
+  padding: 14px 28px;         /* Tamanho/Preenchimento do botão */
+  border: none;               /* Remove a borda padrão feia de botão do navegador */
+  border-radius: 12px;        /* Arredonda os cantos dos botões */
+  cursor: pointer;            /* Muda o ponteiro do mouse para a mãozinha de clique */
+  transition: 0.2s ease;      /* Suaviza qualquer mudança de estado (ex: animação de hover) */
 }
 
+/* --- Botão "SIM" (Verde) --- */
 .btn-primary {
-  background-color: var(--color-success);
-  color: #ffffff;
+  background-color: #2ec4b6;  /* Cor verde/turquesa de sucesso */
+  color: #ffffff;             /* Texto em branco */
 }
 
+/* Efeito ao passar o mouse por cima do botão "SIM" */
 .btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
+  transform: translateY(-2px); /* O botão dá um leve pulo de 2px para cima */
+  background-color: #26a99d;  /* Escurece levemente o verde para indicar foco */
 }
 
+/* --- Botão "NÃO" (Vermelho) --- */
 .btn-secondary {
-  background-color: var(--color-danger);
-  color: #ffffff;
-  /* Transição suave de movimento quando o botão "foge" */
+  background-color: #e63946;  /* Cor vermelha */
+  color: #ffffff;             /* Texto em branco */
+  
+  /* Transição suave de 0.15s para a posição left/top quando o JS mandar ele fugir */
   transition: left 0.15s ease, top 0.15s ease;
 }
 
 /* ==========================================================================
-   4. MENSAGEM DE RESPOSTA
+   6. MENSAGEM DE SUCESSO (Aparece somente após clicar em "SIM")
    ========================================================================== */
+
 .resposta-container {
-  margin-top: 1rem;
-  animation: surgimento 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-top: 15px;           /* Margem acima da mensagem */
+  
+  /* Aciona a animação CSS chamada "surgimento" durando 0.4 segundos */
+  animation: surgimento 0.4s ease;
 }
 
+/* Emoji gigante de celebração */
 .icone-celebracao {
-  font-size: 3.5rem;
-  margin-bottom: 0.75rem;
+  font-size: 50px;            /* Tamanho grande para os emojis */
+  margin-bottom: 10px;
 }
 
+/* Título da mensagem de sucesso */
 .resposta-container h2 {
-  color: var(--color-brand);
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+  color: #ff4d6d;             /* Cor rosa de destaque */
+  font-size: 24px;
+  margin-bottom: 8px;
 }
 
+/* Texto descritivo da mensagem de sucesso */
 .resposta-container p {
-  color: var(--text-secondary);
-  font-size: 1rem;
+  color: #6c757d;             /* Cor cinza */
+  font-size: 16px;
 }
 
-/* Classe utilitária para ocultar elementos */
+/* ==========================================================================
+   7. CLASSES UTILITÁRIAS E ANIMAÇÕES
+   ========================================================================== */
+
+/* Classe para ESCONDER qualquer elemento da tela via JavaScript */
 .hidden {
-  display: none !important;
+  display: none !important;    /* O !important garante que esta regra vença qualquer outra */
 }
 
+/* Animação que faz a mensagem de sucesso "surgir" de forma suave na tela */
 @keyframes surgimento {
   from {
-    opacity: 0;
-    transform: scale(0.8);
+    opacity: 0;               /* Começa 100% invisível */
+    transform: scale(0.8);    /* Começa um pouco menor (80% do tamanho) */
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    opacity: 1;               /* Termina totalmente visível */
+    transform: scale(1);      /* Termina no tamanho normal (100%) */
   }
 }
